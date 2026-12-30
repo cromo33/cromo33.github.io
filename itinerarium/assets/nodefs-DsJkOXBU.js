@@ -1,0 +1,2 @@
+import{f as e,i,l as n,t}from"./history-database-CzW5j_GP.js";import{t as r}from"./__vite-browser-external-Bgjfe-n0.js";var a=/* @__PURE__ */ e(r(),1);n();var o=class extends i{constructor(e){super(e),this.rootDir=a.resolve(e),a.existsSync(a.join(this.rootDir))||a.mkdirSync(this.rootDir)}async init(e,i){return this.pg=e,{emscriptenOpts:{...i,preRun:[...i.preRun||[],e=>{let i=e.FS.filesystems.NODEFS;e.FS.mkdir(t),e.FS.mount(i,{root:this.rootDir},t)}]}}}async closeFs(){this.pg.Module.FS.quit()}};export{o as NodeFS};
+//# sourceMappingURL=nodefs-DsJkOXBU.js.map
