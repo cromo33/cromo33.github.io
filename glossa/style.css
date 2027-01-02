@@ -49,7 +49,7 @@ blockquote { margin: 0 0 var(--s2); font: var(--w-title) var(--t-lead) / 1.35 va
 .home main { max-width: none; padding: 0; }
 .hero { position: relative; }
 .hero img { display: block; width: 100%; height: auto; mix-blend-mode: lighten; }
-.hero h1 { position: relative; margin-top: calc(-1 * var(--s4)); padding: 0 var(--s4); text-shadow: 0 0 8px var(--bg); }
+.hero h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* read aloud, not shown */
 .index { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); padding: var(--s5) var(--s4); font: 11px / 18px var(--font-label); color: var(--ink-faint); }
 .index h2 { font: inherit; color: var(--node); margin: 0; }
 .index a, .index span { display: block; }
@@ -57,14 +57,12 @@ blockquote { margin: 0 0 var(--s2); font: var(--w-title) var(--t-lead) / 1.35 va
 .home .words { max-width: 960px; margin: 0 auto; padding: 0 var(--s4) var(--s5); }
 
 @media (min-width: 720px) {
-  .hero h1 { position: absolute; left: var(--s5); bottom: calc(var(--s5) * 2); margin: 0; padding: 0; }
   .index { grid-template-columns: repeat(3, 1fr); padding-inline: var(--s5); }
   .home .words { padding-inline: var(--s5); }
 }
 /* Wide enough for the words to sit on the black beside the cathedral. */
 @media (min-width: 1100px) {
   .hero img { height: max(100svh, 640px); object-fit: cover; object-position: 100% bottom; }
-  .hero h1 { bottom: calc(var(--s5) * 3); }
   .index { position: absolute; top: var(--s5); left: var(--s5); display: block; columns: 2; column-gap: var(--s5); padding: 0; line-height: 15px; text-shadow: 0 0 3px var(--bg), 0 0 8px var(--bg); }
   .index > div { break-inside: avoid; margin-bottom: var(--s3); }
 }
