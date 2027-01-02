@@ -32,6 +32,10 @@ blockquote { margin: 0 0 var(--s2); font: var(--w-title) var(--t-lead) / 1.35 va
 .diagram .desktop { display: none; }
 .diagram .phone { max-width: 420px; margin: 0 auto; }
 
+.contents button { display: block; margin: 0; padding: var(--s2) 0; background: none; border: 0; cursor: pointer; font: var(--t-small) / 20px var(--font-label); color: var(--ink-faint); text-align: left; }
+.contents button + button { margin: 0; }
+.contents button:hover { color: var(--ink); }
+
 .sources ol { margin: 0; padding-left: 2.2em; color: var(--ink-faint); }
 .sources li { padding-block: var(--s1); }
 

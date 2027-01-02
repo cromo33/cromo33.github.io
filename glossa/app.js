@@ -1,5 +1,5 @@
 const page = document.getElementById('page');
-const MARKS = { church: 'Church teaching', theology: 'Theological interpretation', synthesis: 'My synthesis' };
+const MARKS = { church: 'Church teaching', theology: 'Theological interpretation', synthesis: 'My synthesis', outside: 'Outside voice, not Church teaching' };
 
 // ⟦…⟧ marks Scripture: it is set in glowing blood red.
 function write(node, text) {
@@ -21,7 +21,7 @@ function meta(entry, block) {
   const ids = Object.keys(entry.sources);
   for (const id of block.cite) {
     const a = el('a', '', `[${ids.indexOf(id) + 1}]`);
-    a.href = entry.sources[id][1];
+    if (entry.sources[id][1]) a.href = entry.sources[id][1];
     a.title = entry.sources[id][0].replace(/[⟦⟧]/g, '');
     if (a.title !== entry.sources[id][0]) a.className = 'scripture';
     a.target = '_blank';
@@ -65,9 +65,16 @@ function renderEntry(entry) {
   head.append(title, img);
   page.append(head);
 
+  // Long entries get a list of their sections. Buttons, because the hash picks the entry.
+  const contents = el('section', 'contents');
+  if (entry.sections.length > 8) page.append(contents);
+
   for (const section of entry.sections) {
     const s = el('section');
     s.append(el('h2', '', section.title), ...section.blocks.map((b) => renderBlock(entry, b)));
+    const jump = el('button', '', section.title);
+    jump.onclick = () => s.scrollIntoView();
+    contents.append(jump);
     page.append(s);
   }
 
@@ -75,7 +82,7 @@ function renderEntry(entry) {
   const list = el('ol');
   for (const [label, url] of Object.values(entry.sources)) {
     const a = el('a', '', label);
-    a.href = url;
+    if (url) a.href = url;
     a.target = '_blank';
     a.rel = 'noopener';
     const li = el('li');
