@@ -1,5 +1,5 @@
 // One entry. Diagrams live in epektasis.diagrams.js. ⟦…⟧ marks Scripture.
-(window.LEXICON ||= []).push({
+(window.GLOSSA ||= []).push({
  "slug": "epektasis",
  "word": "Epektasis",
  "original": "ἐπέκτασις",

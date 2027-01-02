@@ -6,7 +6,7 @@
 @font-face { font-family: 'Plex Body'; font-weight: 400; src: url('fonts/plex-sans-regular.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Plex Title'; font-weight: 300; src: url('fonts/plex-sans-light.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Departure'; src: url('fonts/departure-mono.woff2') format('woff2'); font-display: swap; }
-/* Lexicon: the Plex subsets lack polytonic Greek, so all Greek comes from one system face. */
+/* Glossa: the Plex subsets lack polytonic Greek, so all Greek comes from one system face. */
 @font-face { font-family: 'Greek'; src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Noto Serif'); unicode-range: U+0300-036F, U+0370-03FF, U+1F00-1FFF; }
 
 :root {
@@ -25,7 +25,7 @@
   --on-accent: #060606;
   --info: #67cbff;
   --danger: #ff3d55;
-  /* Lexicon: Scripture only */
+  /* Glossa: Scripture only */
   --scripture: #e3132c;
   --scripture-glow: 0 0 4px rgb(227 19 44 / 0.75), 0 0 14px rgb(190 0 25 / 0.6);
   --scrim: rgb(0 0 0 / 0.72);

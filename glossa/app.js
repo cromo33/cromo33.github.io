@@ -97,10 +97,10 @@ function renderHome() {
   img.src = 'assets/images/front-tall.jpg';
   img.alt = 'A ruined Sagrada Família breaking into streaks of light, a stone path leading into its dark doorway.';
   picture.append(wide, img);
-  hero.append(picture, el('h1', '', 'Lexicon'));
+  hero.append(picture, el('h1', '', 'Glossa'));
 
   const list = el('ul', 'words');
-  for (const e of window.LEXICON) {
+  for (const e of window.GLOSSA) {
     const a = el('a');
     a.href = `#${e.slug}`;
     a.append(el('span', 'word', e.word), el('span', 'label', e.gist));
@@ -115,7 +115,7 @@ function renderHome() {
     group.append(el('h2', '', title));
     for (const word of words) {
       const slug = word.toLowerCase().replaceAll(' ', '-');
-      const built = window.LEXICON.some((e) => e.slug === slug);
+      const built = window.GLOSSA.some((e) => e.slug === slug);
       const node = el(built ? 'a' : 'span', '', word);
       if (built) node.href = `#${slug}`;
       group.append(node);
@@ -127,8 +127,8 @@ function renderHome() {
 
 function render() {
   page.replaceChildren();
-  const entry = window.LEXICON.find((e) => e.slug === location.hash.slice(1));
-  document.title = entry ? `${entry.word} · Lexicon` : 'Lexicon';
+  const entry = window.GLOSSA.find((e) => e.slug === location.hash.slice(1));
+  document.title = entry ? `${entry.word} · Glossa` : 'Glossa';
   document.body.classList.toggle('home', !entry);
   if (entry) renderEntry(entry);
   else renderHome();

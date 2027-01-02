@@ -1,5 +1,5 @@
 // One entry. Diagrams live in theosis.diagrams.js. ⟦…⟧ marks Scripture.
-(window.LEXICON ||= []).push({
+(window.GLOSSA ||= []).push({
  "slug": "theosis",
  "word": "Theosis",
  "original": "θέωσις",
