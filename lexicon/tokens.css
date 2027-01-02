@@ -1,0 +1,77 @@
+/* Framework Dashboard tokens. Source: framework-dashboard-live/index.html. Dark only. */
+
+@font-face { font-family: 'Num XL'; src: url('fonts/plex-figures-xl.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Num MD'; src: url('fonts/plex-figures-md.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Num SM'; src: url('fonts/plex-figures-sm.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Plex Body'; font-weight: 400; src: url('fonts/plex-sans-regular.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Plex Title'; font-weight: 300; src: url('fonts/plex-sans-light.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Departure'; src: url('fonts/departure-mono.woff2') format('woff2'); font-display: swap; }
+/* Lexicon: the Plex subsets lack polytonic Greek, so all Greek comes from one system face. */
+@font-face { font-family: 'Greek'; src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Noto Serif'); unicode-range: U+0300-036F, U+0370-03FF, U+1F00-1FFF; }
+
+:root {
+  color-scheme: dark;
+
+  /* Shared contract (same names in every style) */
+  --bg: #060606;
+  --surface: #060606;
+  --surface-raised: #141414;
+  --surface-solid: #0c0c0c;
+  --ink: #f1f1f1;
+  --ink-dim: #b4b4b4;
+  --ink-faint: #9b9b9b;
+  --rule: #2f2f2f;
+  --accent: #f1f1f1;
+  --on-accent: #060606;
+  --info: #67cbff;
+  --danger: #ff3d55;
+  /* Lexicon: Scripture only */
+  --scripture: #e3132c;
+  --scripture-glow: 0 0 4px rgb(227 19 44 / 0.75), 0 0 14px rgb(190 0 25 / 0.6);
+  --scrim: rgb(0 0 0 / 0.72);
+  --font-text: 'Greek', 'Plex Body', system-ui, sans-serif;
+  --font-title: 'Greek', 'Plex Title', system-ui, sans-serif;
+  --font-label: 'Departure', ui-monospace, Menlo, monospace;
+  --font-num: 'Num MD', 'Plex Title', system-ui, sans-serif;
+  --t-micro: 11px; /* derived: Departure Mono's pixel size */
+  --t-small: 16.5px;
+  --t-body: 17px;
+  --t-lead: 22px;
+  --t-title: 30px;
+  --t-display: 96px; /* readouts; the live dashboard scales these with the screen */
+  --w-title: 300;
+  --w-medium: 400;
+  --lh-tight: 1.25;
+  --lh-body: 1.47;
+  --track-tight: -0.005em;
+  --track-micro: 0;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 13px;
+  --s4: 20px;
+  --s5: 27px;
+  --row: 44px;
+  --radius: 0;
+  --panel-w: 412px;
+  --ease: ease;
+  --motion-fast: 0ms;
+  --motion-panel: 500ms;
+  --blur: none;
+  --shadow: none;
+
+  /* Dashboard only */
+  --node: #6a6a6a;
+  --grid: #3a3a3a;
+  --ring: #c4c4c4;
+  --button-ink: #8c8c8c;
+  --scroll-thumb: #4a4a4a;
+  --danger-core: #e81f3c;
+  --danger-text-glow: drop-shadow(0 0 3.5px rgb(255 25 60 / 0.95)) drop-shadow(0 0 14px rgb(255 0 45 / 0.62));
+  --glow-danger: 0 0 4px 1px rgb(255 30 65 / 0.95), 0 0 11px 1px rgb(255 0 45 / 0.62);
+  --glow-info: drop-shadow(0 0 3px rgb(103 203 255 / 0.5));
+  --glow-over: drop-shadow(0 0 2.5px rgb(255 30 65)) drop-shadow(0 0 8px rgb(255 0 45 / 0.78));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-panel: 0ms; }
+}

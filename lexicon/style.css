@@ -1,0 +1,73 @@
+/* Framework Dashboard style: hairlines, no cards. Tokens in tokens.css. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: var(--t-body) / var(--lh-body) var(--font-text); -webkit-font-smoothing: antialiased; }
+nav, main { max-width: 960px; margin: 0 auto; padding: 0 var(--s4); }
+nav { padding-block: var(--s3); }
+nav a, .label, .meta, figcaption { font-family: var(--font-label); font-size: var(--t-small); line-height: 20px; color: var(--ink-faint); }
+a { color: inherit; text-underline-offset: 4px; }
+nav a { display: inline-block; padding-block: var(--s3); text-decoration: none; }
+a:hover { color: var(--ink); }
+:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+h1, h2 { margin: 0; font-family: var(--font-title); font-weight: var(--w-title); line-height: var(--lh-tight); }
+h1 { font-size: clamp(52px, 11vw, var(--t-display)); line-height: 1; }
+h2 { font-size: var(--t-lead); margin-bottom: var(--s4); }
+p, figure { margin: 0; }
+
+header { display: grid; gap: var(--s5); padding-bottom: var(--s5); }
+header img { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; image-rendering: pixelated; }
+.original { font-size: var(--t-title); color: var(--ink-dim); margin-top: var(--s2); }
+.gist { font: var(--w-title) var(--t-lead) / var(--lh-tight) var(--font-title); margin-top: var(--s4); }
+
+section { border-top: 1px solid var(--rule); padding-block: var(--s5); }
+section > * + * { margin-top: var(--s5); }
+section > h2 + * { margin-top: 0; }
+section p:not(.meta), .quote { max-width: 62ch; }
+.meta { margin-top: var(--s2); }
+.scripture, .scripture blockquote, .scripture figcaption { color: var(--scripture); text-shadow: var(--scripture-glow); }
+.scripture .meta { color: var(--ink-faint); text-shadow: none; }
+.sources a.scripture, .meta a.scripture { color: var(--scripture); text-shadow: var(--scripture-glow); }
+blockquote { margin: 0 0 var(--s2); font: var(--w-title) var(--t-lead) / 1.35 var(--font-title); }
+
+.diagram svg { display: block; width: 100%; height: auto; margin-bottom: var(--s3); }
+.diagram .desktop { display: none; }
+.diagram .phone { max-width: 420px; margin: 0 auto; }
+
+.sources ol { margin: 0; padding-left: 2.2em; color: var(--ink-faint); }
+.sources li { padding-block: var(--s1); }
+
+.words { list-style: none; margin: 0; padding: 0; }
+.words li { border-top: 1px solid var(--rule); }
+.words a { display: grid; gap: var(--s1); padding: var(--s4) 0; text-decoration: none; }
+.word { font: var(--w-title) var(--t-title) / var(--lh-tight) var(--font-title); }
+
+/* Front page. The art is smooth, not stippled; lighten turns its black into the page's black. */
+.home nav { display: none; }
+.home main { max-width: none; padding: 0; }
+.hero { position: relative; }
+.hero img { display: block; width: 100%; height: auto; mix-blend-mode: lighten; }
+.hero h1 { padding: 0 var(--s4); }
+.index { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); padding: var(--s5) var(--s4); font: 11px / 18px var(--font-label); color: var(--ink-faint); }
+.index h2 { font: inherit; color: var(--node); margin: 0; }
+.index a, .index span { display: block; }
+.index a { color: var(--ink); }
+.home .words { max-width: 960px; margin: 0 auto; padding: 0 var(--s4) var(--s5); }
+
+@media (min-width: 720px) {
+  .hero h1 { position: absolute; left: var(--s5); bottom: var(--s3); padding: 0; }
+  .index { grid-template-columns: repeat(3, 1fr); padding-inline: var(--s5); }
+  .home .words { padding-inline: var(--s5); }
+}
+/* Wide enough for the words to sit on the black beside the cathedral. */
+@media (min-width: 1100px) {
+  .hero img { height: max(100svh, 640px); object-fit: cover; object-position: 100% bottom; }
+  .hero h1 { bottom: var(--s5); }
+  .index { position: absolute; top: var(--s5); left: var(--s5); display: block; columns: 2; column-gap: var(--s5); padding: 0; line-height: 15px; text-shadow: 0 0 3px var(--bg), 0 0 8px var(--bg); }
+  .index > div { break-inside: avoid; margin-bottom: var(--s3); }
+}
+
+@media (min-width: 720px) {
+  nav, main { padding-inline: var(--s5); }
+  header { grid-template-columns: 1fr 1fr; align-items: center; }
+  .diagram .phone { display: none; }
+  .diagram .desktop { display: block; }
+}
